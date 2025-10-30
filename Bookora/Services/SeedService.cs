@@ -1,4 +1,5 @@
 ﻿using Bookora.Data;
+using Bookora.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,10 +10,10 @@ namespace Bookora.Services
         public static async Task SeedDatabase(IServiceProvider serviceProvider)
         {
             using var scope = serviceProvider.CreateScope();
-            var services = scope.ServiceProvider;   
+            var services = scope.ServiceProvider;
             var context = services.GetRequiredService<ApplicationDbContext>();
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-            var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
 
             try
             {
@@ -28,7 +29,7 @@ namespace Bookora.Services
                 var adminUser = await userManager.FindByEmailAsync(adminEmail);
                 if (adminUser == null)
                 {
-                    adminUser = new IdentityUser
+                    adminUser = new ApplicationUser
                     {
                         UserName = adminEmail,
                         Email = adminEmail,
